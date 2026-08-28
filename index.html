@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মোহন টি স্টল এন্ড আড্ডা জোন | Mohan Tea Stall & Adda Zone</title>
+    <!-- Google Fonts for Bold, Clear Bengali Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-light: #fefae0;
+            --primary-dark: #3a1c07;
+            --accent-orange: #bc6c25;
+            --accent-green: #283618;
+            --text-bold: #211911;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-bold);
+            min-height: 100vh;
+            padding: 15px;
+            position: relative;
+        }
+
+        /* Subtle background watermark using shop photo */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: no-repeat center center/cover;
+            opacity: 0.07;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* Hero Banner with the actual Shop Photo */
+        .hero-banner {
+            background: linear-gradient(rgba(43, 23, 7, 0.75), rgba(43, 23, 7, 0.85)), no-repeat center center/cover;
+            color: #ffffff;
+            padding: 40px 20px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 25px;
+            border: 4px solid #dda15e;
+        }
+
+        .hero-banner h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #fefae0;
+            margin-bottom: 8px;
+            text-shadow: 2px 3px 6px rgba(0,0,0,0.7);
+        }
+
+        .hero-banner h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #dda15e;
+            margin-bottom: 15px;
+            text-shadow: 1px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .tagline {
+            display: inline-block;
+            background: #283618;
+            color: #fefae0;
+            padding: 10px 24px;
+            border-radius: 35px;
+            font-size: 19px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 2px dashed #dda15e;
+        }
+
+        /* Grid Layout */
+        .grid-section {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 22px;
+        }
+
+        @media(max-width: 768px) {
+            .grid-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            border: 2px solid #e9edc9;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 18px;
+            border-bottom: 3px solid #dda15e;
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Info Items */
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 14px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2b2b2b;
+        }
+
+        .info-item i {
+            color: var(--accent-orange);
+            font-size: 22px;
+            margin-right: 14px;
+            margin-top: 3px;
+        }
+
+        /* Menu list */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .menu-row {
+            background: #fefae0;
+            padding: 11px 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--accent-orange);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .menu-row .price {
+            color: #9b2226;
+            font-size: 18px;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--primary-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            font-size: 16px;
+            font-weight: 600;
+            border: 2px solid #dda15e;
+            border-radius: 8px;
+            outline: none;
+            background: #fff;
+        }
+
+        .btn-submit {
+            background: #bc6c25;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(188, 108, 37, 0.4);
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #9b581d;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        #greeting-box {
+            display: none;
+            background: #d8f3dc;
+            border: 2px solid #52b788;
+            color: #1b4332;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #582f0e;
+            padding: 20px;
+            border-top: 2px solid #dda15e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+            <h1>মোহন টি স্টল এন্ড আড্ডা জোন</h1>
+            <h2>Mohan Tea Stall & Adda Zone</h2>
+            <div class="tagline">
+                <i class="fa-solid fa-mug-hot"></i> খুশি মনে আড্ডা দিন, কিন্তু ধার চাইবেন না
+            </div>
+        </div>
+
+        <!-- Success Notification Box -->
+        <div id="greeting-box"></div>
+
+        <div class="grid-section">
+            <!-- Left Column: Details & Menu -->
+            <div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-store"></i> দোকানের বিবরণ ও ঠিকানা</h3>
+                    <div class="info-item">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <div><strong>মালিক:</strong> মোহন (Mohan)</div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div><strong>ঠিকানা:</strong> বাগানটি, কেষ্টপুর, বিধাননগর, কলকাতা</div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div><strong>সময়সূচী:</strong> ২৪ ঘণ্টা খোলা (24/7 Full Night Open)</div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div><strong>মোবাইল / WhatsApp:</strong> +91 98314 83992</div>
+                    </div>
+
+                    <a href="https://wa.me/919831483992?text=Hi%20Mohan%20da,%20I%20want%20to%20connect%20from%20your%20website!" target="_blank" class="whatsapp-btn">
+                        <i class="fa-brands fa-whatsapp fa-xl"></i> WhatsApp-এ সরাসরি চ্যাট করুন
+                    </a>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fa-solid fa-list-check"></i> আমাদের মেনু ও আইটেম</h3>
+                    <div class="menu-grid">
+                        <div class="menu-row"><span>স্পেশাল চা (Special Tea)</span> <span class="price">₹10</span></div>
+                        <div class="menu-row"><span>দুধ চা (Milk Tea)</span> <span class="price">₹8</span></div>
+                        <div class="menu-row"><span>আদা চা (Ginger Tea)</span> <span class="price">₹10</span></div>
+                        <div class="menu-row"><span>ব্ল্যাক টি (Black Tea)</span> <span class="price">₹6</span></div>
+                        <div class="menu-row"><span>বিস্কুট ও টোস্ট (Biscuits & Toast)</span> <span class="price">₹5+</span></div>
+                        <div class="menu-row"><span>কেক ও স্ন্যাক্স (Cake & Snacks)</span> <span class="price">₹10+</span></div>
+                        <div class="menu-row"><span>সিগারেট (Cigarettes)</span> <span class="price">MRP</span></div>
+                        <div class="menu-row"><span>কোল্ড ড্রিংকস (Cold Drinks)</span> <span class="price">MRP</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Registration / Realtime Login & Adda Zone -->
+            <div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-user-plus"></i> কাস্টমার রেজিস্ট্রেশন</h3>
+                    <p style="font-size: 15px; font-weight: 600; margin-bottom: 15px; color: #432818;">
+                        আপনার নাম ও ফোন নম্বর দিয়ে রেজিস্টার করুন এবং রিয়েল-টাইম গ্রিটিংস পান!
+                    </p>
+                    <form id="regForm">
+                        <div class="form-group">
+                            <label for="custName"><i class="fa-solid fa-user"></i> আপনার নাম (Name)</label>
+                            <input type="text" id="custName" placeholder="আপনার নাম লিখুন" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="custPhone"><i class="fa-solid fa-phone"></i> ফোন নম্বর (Phone Number)</label>
+                            <input type="tel" id="custPhone" placeholder="১০ ডিজিটের মোবাইল নম্বর" pattern="[0-9]{10}" required>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fa-solid fa-circle-check"></i> রেজিস্টার করুন
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card" style="background: #fdf0d5; border-color: #f77f00;">
+                    <h3><i class="fa-solid fa-mug-saucer"></i> আড্ডা জোন স্পেশাল</h3>
+                    <p style="font-size: 17px; font-weight: 700; color: #780000; line-height: 1.6;">
+                        রাত-বিরেতে কিংবা সকালের ভোরে — গরম চায়ে চুমুক দিয়ে জমত আড্ডা শুধু <strong>মোহন টি স্টল এন্ড আড্ডা জোন</strong>-এ। চলে আসুন সকলে!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Mohan Tea Stall & Adda Zone. All Rights Reserved. | Kestopur, Kolkata</p>
+        </footer>
+    </div>
+
+    <!-- Firebase SDKs for Realtime Database -->
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-database.js"></script>
+
+    <script>
+        // Firebase Configuration (Realtime Database connected)
+        const firebaseConfig = {
+          apiKey: "AIzaSyBzPB54UFETqwp44RLLG7OCieuBrcLrED8",
+          authDomain: "business-mart-ce95b.firebaseapp.com",
+          databaseURL: "https://business-mart-ce95b-default-rtdb.firebaseio.com",
+          projectId: "business-mart-ce95b",
+          storageBucket: "business-mart-ce95b.firebasestorage.app",
+          messagingSenderId: "170861890839",
+          appId: "1:170861890839:web:0c08c0c7eff0866f533b52",
+          measurementId: "G-R85X333BEJ"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Form Submission & Real-time Database Sync with Voice Greeting
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+
+            if(!name || !phone) return;
+
+            // Push visitor data to Firebase Realtime Database
+            database.ref('visitors').push({
+                name: name,
+                phone: phone,
+                timestamp: new Date().toISOString()
+            }).then(() => {
+                const greetingBox = document.getElementById('greeting-box');
+                greetingBox.style.display = 'block';
+                greetingBox.innerHTML = `<i class="fa-solid fa-face-smile-beam"></i> ধন্যবাদ ${name}! মোহন টি স্টলে আপনাকে স্বাগতম। আপনার তথ্য সফলভাবে রিয়েল-টাইমে সংরক্ষিত হয়েছে। 🙏`;
+                
+                // Bengali Voice Speech API Greeting
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(`ধন্যবাদ ${name}! মোহন টি স্টলে আপনাকে স্বাগতম।`);
+                    utterance.lang = 'bn-IN';
+                    window.speechSynthesis.speak(utterance);
+                }
+
+                document.getElementById('regForm').reset();
+            }).catch(err => {
+                alert("Database Error: " + err.message);
+            });
+        });
+    </script>
+</body>
+</html>
